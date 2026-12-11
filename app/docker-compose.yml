@@ -1,0 +1,21 @@
+# Run from the repository root:   docker compose -f app/docker-compose.yml up --build
+# or from app/:                   docker compose up --build
+# Then open http://localhost:8000 (bound to 127.0.0.1 only: the data never leaves this machine).
+name: lung-motion-viewer
+
+services:
+  viewer:
+    build:
+      context: ..
+      dockerfile: app/Dockerfile
+    image: lung-motion-viewer:0.1.0
+    ports:
+      - "127.0.0.1:${LMP_PORT:-8000}:8000"
+    environment:
+      LOG_LEVEL: INFO
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped

@@ -1,0 +1,28 @@
+# Build context is the repository root: allow-list only what the image needs.
+# (BuildKit reads <Dockerfile>.dockerignore next to the Dockerfile.)
+*
+
+!src/lung_motion_prediction/**
+
+!app/backend/requirements.txt
+!app/backend/lung_viewer/**
+!app/tools/export_assets.py
+
+!app/frontend/package.json
+!app/frontend/package-lock.json
+!app/frontend/tsconfig.json
+!app/frontend/vite.config.ts
+!app/frontend/index.html
+!app/frontend/public/**
+!app/frontend/src/**
+
+# One exported model artifact (every file is checksum-verified at load, model.pt included).
+!artifacts/exports/lung-motion-prediction/v0.1.0+MRI1_EE_left.f0/**
+
+# Only the two sequences the viewer shows (left = modelled lung, right = context).
+!data/processed/sequences.zarr/zarr.json
+!data/processed/sequences.zarr/MRI1_EE_left/**
+!data/processed/sequences.zarr/MRI1_EE_right/**
+
+**/__pycache__
+**/*.pyc
