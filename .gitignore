@@ -28,3 +28,4 @@ logs/
 slurm-*.out
 *.tmp
 .env
+.uv-bootstrap/
