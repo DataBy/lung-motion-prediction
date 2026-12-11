@@ -1,0 +1,7 @@
+# Runtime of the viewer (the project's inference engine needs only these + its own source).
+numpy>=2.0,<3
+pydantic>=2.6,<3
+pyyaml>=6.0
+onnxruntime>=1.18
+fastapi>=0.115
+uvicorn[standard]>=0.30
