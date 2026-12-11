@@ -1,0 +1,17 @@
+# Layered on top of default.yaml / training.yaml for cluster runs:
+#   lmp train --config configs/default.yaml configs/training.yaml configs/hpc.yaml
+dataset:
+  parallel_backend: processes
+  n_workers: 0              # 0 -> use the CPUs allocated to the job
+
+training:
+  num_workers: 4
+  pin_memory: true
+  persistent_workers: true
+  prefetch_factor: 4
+  precision: bf16
+
+hpc:
+  device: auto
+  distributed_backend: auto
+  allow_login_node: false

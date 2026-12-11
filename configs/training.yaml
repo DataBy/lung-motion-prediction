@@ -1,0 +1,17 @@
+model:
+  architecture: lstm       # lstm | gru
+  hidden_dim: 128
+  num_layers: 2
+  dropout: 0.1
+
+training:
+  learning_rate: 1.0e-3
+  weight_decay: 1.0e-5
+  batch_size: 64
+  epochs: 100
+  early_stopping_patience: 15
+  grad_clip_norm: 1.0
+  scheduler: plateau
+  precision: fp32           # fp32 | fp16 | bf16 (fp16/bf16 only apply on CUDA)
+  seed: 42
+  loss_weighting: physical

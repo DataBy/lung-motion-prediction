@@ -1,0 +1,51 @@
+# Paths are relative to the project root unless absolute; override with LMP_* environment variables.
+paths:
+  raw_dir: ../4DMRI_moving_lung_meshes-v1.0.0
+  processed_dir: data/processed
+  metadata_dir: data/metadata
+  artifact_dir: artifacts
+  experiment_dir: experiments
+
+dataset:
+  reference_phases: [EndExhalation]
+  sides: [Left, Right]
+  storage_dtype: float32          # the VTK files declare `float` (32 bit)
+  frame_rate_hz: null             # null -> parsed from the dataset README ("framerate of 2.25 Hz")
+  spatial_units: null             # set only after verification (see `lmp preprocess` units report)
+  coordinate_system: null         # not documented by the dataset
+  units_tolerance: 0.05
+  max_step_to_extent_ratio: 0.05
+  parallel_backend: sequential
+  n_workers: 1
+  chunk_frames: 256
+  # Dataset README, Table 1: reference states and lung volumes (ml). Used only to verify units.
+  documented_references:
+    MRI1:
+      EndExhalation: {state: 24, left_volume_ml: 1787, right_volume_ml: 1980}
+      EndInhalation: {state: 28, left_volume_ml: 1808, right_volume_ml: 2197}
+    MRI2:
+      EndExhalation: {state: 25, left_volume_ml: 1252, right_volume_ml: 1658}
+      EndInhalation: {state: 28, left_volume_ml: 1474, right_volume_ml: 1912}
+    MRI3:
+      EndExhalation: {state: 19, left_volume_ml: 1735, right_volume_ml: 2162}
+      EndInhalation: {state: 22, left_volume_ml: 1889, right_volume_ml: 2342}
+    MRI4:
+      EndExhalation: {state: 13, left_volume_ml: 1291, right_volume_ml: 1446}
+      EndInhalation: {state: 18, left_volume_ml: 1612, right_volume_ml: 1795}
+    MRI5:
+      EndExhalation: {state: 17, left_volume_ml: 1885, right_volume_ml: 2153}
+      EndInhalation: {state: 21, left_volume_ml: 2134, right_volume_ml: 2440}
+
+windows:
+  input_steps: 16
+  prediction_steps: 4
+  stride: 1
+
+split:
+  strategy: blocked_cv
+  n_folds: 5
+  val_fraction_of_train: 0.15
+  cross_subject_correspondence_verified: false
+
+pca:
+  n_components: 16
