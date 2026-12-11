@@ -26,3 +26,9 @@ correspondence**: leave-one-subject-out is blocked and each sequence is evaluate
 ## Other entry points
 `uv run lmp export RUN_DIR --sequence ID` · `uv run lmp predict ARTIFACT frames.npy` ·
 `uv run python scripts/benchmark.py` · `uv run pytest` · `uv run ruff check . && uv run mypy`
+
+## Web viewer
+`app/` is a dockerized viewer for an exported artifact: a Three.js animation of both lungs, a slice whose
+coordinates follow the breathing motion, the model's forecast against what was recorded, and a step-by-step view
+of the math. `docker compose -f app/docker-compose.yml up --build`, then open http://localhost:8000
+(details in `app/README.md`).
