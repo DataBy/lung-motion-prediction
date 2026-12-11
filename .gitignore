@@ -1,0 +1,30 @@
+# Medical data and derived datasets (never commit)
+data/raw/
+data/processed/
+data/metadata/
+*.vtk
+*.vtp
+*.mha
+*.zarr/
+!tests/fixtures/**
+# Models and experiment outputs
+artifacts/models/
+artifacts/checkpoints/
+artifacts/exports/
+*.onnx
+*.pt
+*.pth
+*.safetensors
+experiments/
+benchmarks/bench_*/
+# Environments, caches, logs
+.venv/
+__pycache__/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.ipynb_checkpoints/
+logs/
+slurm-*.out
+*.tmp
+.env
